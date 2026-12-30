@@ -1,83 +1,46 @@
-# Aplicativo Streamlit de Preços de Ações
+# Painel de Preços de Ações do Ibovespa
 
-Este é um aplicativo Streamlit que permite aos usuários visualizar preços históricos de ações do índice IBOV (Ibovespa) e acompanhar o desempenho dos ativos selecionados.
+Aplicativo web para consultar o histórico de preços de ações do Ibovespa e comparar o desempenho de uma carteira. Projeto de estudo de Streamlit e de publicação no Streamlit Cloud.
 
-**Criador**: Edilson Alves da Silva
+## O que faz
 
-**Objetivo**: Estudar o uso de Streamlit e subir um arquivo para nuvem (serviço de hospedagem StreamlitCloud)
+- Baixa do Yahoo Finance os preços de fechamento das ações listadas em `IBOV.csv`, de 2010 a 2024.
+- Mostra os preços em um gráfico de linhas.
+- Filtra por ação e por período na barra lateral.
+- Calcula a variação percentual de cada ação no período.
+- Calcula o desempenho de uma carteira com 1.000 unidades investidas em cada ação selecionada.
 
-## Funcionalidades
+## Tecnologias
 
-* **Gráfico Interativo de Preços de Ações**: Exibe um gráfico de linha dos preços de fechamento para as ações selecionadas.
-* **Período Personalizável**: Os usuários podem selecionar um período específico para visualizar os dados das ações.
-* **Desempenho Individual e da Carteira**: Mostra o desempenho percentual das ações individuais selecionadas e o desempenho geral da carteira dentro do período escolhido.
-* **Tema**: Utiliza um tema escuro para melhor legibilidade.
+Python, Streamlit, pandas, yfinance
 
-## Arquivos Neste Repositório
+## Como executar
 
-* `main.py`: O script principal da aplicação Streamlit.
-* `IBOV.csv`: Um arquivo CSV contendo uma lista de tickers do Ibovespa e seus detalhes.
-* `.streamlit/config.toml`: Arquivo de configuração para o Streamlit, definindo o tema como escuro.
-* `.devcontainer/devcontainer.json`: Configuração para um contêiner de desenvolvimento, útil para ambientes de desenvolvimento consistentes.
+Requer conexão com a internet para baixar os preços.
 
-## Como Executar Localmente
+```bash
+git clone https://github.com/Edy-py/stremlitStudy.git
+cd stremlitStudy
+pip install streamlit pandas yfinance
+streamlit run main.py
+```
 
-### Pré-requisitos
+O aplicativo abre em `http://localhost:8501`.
 
-* Python 3.x
-* pip (gerenciador de pacotes Python)
+## Estrutura
 
-### Configuração
+| Arquivo ou pasta | Conteúdo |
+|---|---|
+| `main.py` | Aplicativo completo |
+| `IBOV.csv` | Códigos e participação das ações do índice |
+| `.streamlit/config.toml` | Tema escuro |
+| `.devcontainer/` | Ambiente de desenvolvimento em contêiner (o `yfinance` precisa ser instalado à parte) |
 
-1.  **Clone o repositório (ou baixe os arquivos):**
+## Limitações
 
-    ```bash
-    git clone <url_do_repositorio>
-    cd <nome_do_repositorio>
-    ```
+- O período é fixo no código e termina em 2024. A lista de ações também é fixa.
+- Uma ação sem preço no início do período aparece com desempenho `nan`, o que também afeta o total da carteira.
 
-2.  **Instale os pacotes Python necessários:**
+## Autor
 
-    O aplicativo usa `streamlit`, `pandas` e `yfinance`.
-
-    ```bash
-    pip install streamlit pandas yfinance
-    ```
-
-### Executando o Aplicativo
-
-1.  **Navegue até o diretório do projeto** (onde `main.py` está localizado) no seu terminal.
-
-2.  **Execute o aplicativo Streamlit:**
-
-    ```bash
-    streamlit run main.py
-    ```
-
-    Isso abrirá o aplicativo em seu navegador da web, geralmente em `http://localhost:8501`.
-
-## Uso do Aplicativo
-
-1.  **Barra Lateral de Filtros**: Na barra lateral esquerda, você encontrará os seguintes filtros:
-    * **Escolha as Ações**: Selecione uma ou mais ações no menu suspenso para exibir seus gráficos de preços.
-    * **Selecione o Período**: Use o controle deslizante para escolher o intervalo de datas desejado para os dados das ações.
-
-2.  **Gráfico de Preços de Ações**: A área principal do aplicativo exibe um gráfico de linha mostrando os preços de fechamento das ações selecionadas ao longo do período escolhido.
-
-3.  **Desempenho dos Ativos**: Abaixo do gráfico, você verá o desempenho de cada ativo selecionado, indicado por porcentagens verdes (positivas) ou vermelhas (negativas).
-
-4.  **Desempenho da Carteira**: Na parte inferior, será exibido o desempenho geral da sua carteira selecionada. A carteira assume um investimento inicial de 1000 unidades em cada ação selecionada.
-
-## Contêiner de Desenvolvimento (Opcional)
-
-Este projeto inclui uma configuração `.devcontainer`, que permite executar o aplicativo em um ambiente de desenvolvimento consistente usando Visual Studio Code Dev Containers ou GitHub Codespaces.
-
-Se você estiver usando o VS Code, você pode:
-1. Instalar a extensão "Dev Containers".
-2. Abrir o projeto no VS Code.
-3. Quando solicitado, "Reabrir no Contêiner".
-
-O arquivo `devcontainer.json` configura o ambiente para:
-* Usar uma imagem Python 3.11.
-* Instalar os pacotes necessários (`streamlit`, `pandas`, `yfinance`).
-* Executar automaticamente o aplicativo Streamlit na porta 8501 quando o contêiner for anexado.
+**Edílson Alves da Silva**, Ciência da Computação, Universidade Federal de Catalão (UFCAT).
